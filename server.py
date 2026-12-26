@@ -4,8 +4,22 @@ from urllib.request import Request, urlopen
 import html
 import json
 import re
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
+CSP = (
+    "default-src 'self'; "
+    "base-uri 'self'; "
+    "object-src 'none'; "
+    "script-src 'self'; "
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+    "font-src 'self' https://fonts.gstatic.com; "
+    "img-src 'self' data: https://image.tmdb.org https://media.themoviedb.org; "
+    "frame-src 'self' https://embed.vidrift.net; "
+    "connect-src 'self'; "
+    "form-action 'self'"
+)
+ALLOWED_IMAGE_HOSTS = {"image.tmdb.org", "media.themoviedb.org"}
 
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
@@ -59,7 +73,12 @@ class Handler(SimpleHTTPRequestHandler):
             image = prop("og:image")
             backdrop = ""
             poster = ""
-            if "/t/p/" in image:
+            image_url = urlsplit(image)
+            if (
+                image_url.scheme == "https"
+                and image_url.hostname in ALLOWED_IMAGE_HOSTS
+                and image_url.path.startswith("/t/p/")
+            ):
                 poster = image
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
@@ -80,7 +99,9 @@ class Handler(SimpleHTTPRequestHandler):
 
     def end_headers(self):
         self.send_header("Cross-Origin-Opener-Policy", "same-origin")
-        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Content-Security-Policy", CSP)
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
         super().end_headers()
 
 if __name__ == "__main__":

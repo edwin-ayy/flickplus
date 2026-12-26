@@ -29,7 +29,7 @@ function buildUrl() {
   params.set("brandColor", "ffffff");
   params.set("sub", "en");
   params.set("font", "Manrope");
-  params.set("hide", "settings,subtitles,server");
+  params.set("hide", "settings,server");
   if (options.uiScale) params.set("uiScale", options.uiScale);
   if (options.muted) params.set("muted", "1");
   if (options.noAutoplay) params.set("autoplay", "0");
@@ -42,7 +42,7 @@ function getCode() {
   const url = buildUrl();
   if (output === "url") return url;
   if (output === "react") return `<Iframe src="${url}" />`;
-  return `<div style="position:relative;padding-bottom:56.25%;height:0">\n  <iframe src="${url}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen allow="autoplay; fullscreen"></iframe>\n</div>`;
+  return `<div style="position:relative;padding-bottom:56.25%;height:0">\n  <iframe src="${url}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen allow="autoplay; fullscreen; remote-playback"></iframe>\n</div>`;
 }
 
 function updateCode() {
@@ -73,7 +73,7 @@ function loadPreview() {
           <h1>Everything the embed can do</h1>
           <p class="docs-lede">The player is a single responsive iframe. No account or install is required.</p>
           <h2 id="quick-start">Quick start</h2>
-          <pre>&lt;iframe src="${appOrigin()}/embed/movie/27205" allowfullscreen allow="autoplay; fullscreen"&gt;&lt;/iframe&gt;</pre>
+          <pre>&lt;iframe src="${appOrigin()}/embed/movie/27205" allowfullscreen allow="autoplay; fullscreen; remote-playback"&gt;&lt;/iframe&gt;</pre>
           <h2 id="routes">URL routes</h2>
           <pre>/embed/movie/{tmdb_id}
   /embed/tv/{tmdb_id}/{season}/{episode}

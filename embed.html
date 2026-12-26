@@ -8,13 +8,17 @@
 </head>
 <body>
   <main class="player-shell" id="playerShell">
-    <iframe id="host" title="Video player" allowfullscreen allow="autoplay; fullscreen; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <iframe id="host" title="Video player" allowfullscreen allow="autoplay; fullscreen; encrypted-media; remote-playback" referrerpolicy="strict-origin-when-cross-origin"></iframe>
     <div class="loading-cover" id="loadingCover" aria-live="polite">
       <span class="loading-label">Getting ready</span>
       <span class="loading-track"><span></span></span>
     </div>
     <div class="player-tools" id="playerTools">
-      <button class="settings-trigger" id="settingsTrigger" type="button" aria-label="Player settings" aria-expanded="false">⚙</button>
+      <div class="settings-control">
+        <button class="settings-trigger" id="settingsTrigger" type="button" aria-label="Player settings" aria-expanded="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 8.25a3.75 3.75 0 1 0 0 7.5 3.75 3.75 0 0 0 0-7.5Zm0-5.25 1.03 1.82 2.08.45.15 2.12 1.65 1.32-.8 1.97.8 1.97-1.65 1.32-.15 2.12-2.08.45L12 18.5l-1.03-1.82-2.08-.45-.15-2.12-1.65-1.32.8-1.97-.8-1.97 1.65-1.32.15-2.12 2.08-.45L12 3Z"/></svg>
+        </button>
+      </div>
       <section class="settings-menu" id="settingsMenu" aria-label="Player settings" hidden>
         <header><div><small>PLAYER</small><strong>Settings</strong></div><button id="settingsClose" type="button" aria-label="Close settings">×</button></header>
         <div class="settings-grid">
@@ -27,6 +31,7 @@
             <option value="1.5">1.5×</option><option value="2">2×</option>
           </select></label>
         </div>
+        <p id="qualityNotice" class="quality-notice" role="status" hidden></p>
       </section>
     </div>
   </main>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VidRift iframe sandbox test</title>
+  <link rel="stylesheet" href="/sandbox-test.css">
+</head>
+<body>
+  <header>
+    <a href="/">CinemaFlow</a>
+    <span>Experimental compatibility test</span>
+  </header>
+  <main>
+    <h1>VidRift iframe sandbox test</h1>
+    <p class="warning">
+      This page compares the regular iframe with an isolated sandbox experiment.
+      It does not change the default player. The provider controls its own
+      advertising and verification; do not try to bypass either.
+    </p>
+
+    <form id="testForm">
+      <label>Media type
+        <select id="mediaType">
+          <option value="movie">Movie</option>
+          <option value="tv">TV episode</option>
+        </select>
+      </label>
+      <label>TMDB ID
+        <input id="tmdbId" inputmode="numeric" pattern="[0-9]+" value="27205" required>
+      </label>
+      <div id="episodeFields" hidden>
+        <label>Season
+          <input id="season" inputmode="numeric" pattern="[0-9]+" value="1" required>
+        </label>
+        <label>Episode
+          <input id="episode" inputmode="numeric" pattern="[0-9]+" value="1" required>
+        </label>
+      </div>
+      <div class="actions">
+        <button type="submit">Load normal iframe</button>
+        <button id="loadSandbox" type="button">Load sandbox experiment</button>
+        <button id="unloadFrame" type="button">Unload player</button>
+      </div>
+    </form>
+
+    <p id="status" role="status" aria-live="polite">No provider iframe loaded.</p>
+    <div id="frameContainer" class="frame-container"></div>
+
+    <h2>Manual comparison</h2>
+    <p>Mark a result only after testing that mode. The results are not inferred from the cross-origin frame.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Check</th><th>Normal</th><th>Sandboxed</th></tr></thead>
+        <tbody>
+          <tr><th>Video playback</th><td><input type="checkbox" aria-label="Normal video playback passed"></td><td><input type="checkbox" aria-label="Sandboxed video playback passed"></td></tr>
+          <tr><th>Audio</th><td><input type="checkbox" aria-label="Normal audio passed"></td><td><input type="checkbox" aria-label="Sandboxed audio passed"></td></tr>
+          <tr><th>Subtitles</th><td><input type="checkbox" aria-label="Normal subtitles passed"></td><td><input type="checkbox" aria-label="Sandboxed subtitles passed"></td></tr>
+          <tr><th>Fullscreen</th><td><input type="checkbox" aria-label="Normal fullscreen passed"></td><td><input type="checkbox" aria-label="Sandboxed fullscreen passed"></td></tr>
+          <tr><th>Episode navigation</th><td><input type="checkbox" aria-label="Normal episode navigation passed"></td><td><input type="checkbox" aria-label="Sandboxed episode navigation passed"></td></tr>
+          <tr><th>Provider popup stayed blocked</th><td><input type="checkbox" aria-label="Normal popup behavior checked"></td><td><input type="checkbox" aria-label="Sandbox popup stayed blocked"></td></tr>
+          <tr><th>Top-level navigation stayed blocked</th><td><input type="checkbox" aria-label="Normal top-level navigation behavior checked"></td><td><input type="checkbox" aria-label="Sandbox top-level navigation stayed blocked"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      The sandbox omits <code>allow-popups</code> and <code>allow-top-navigation</code>.
+      Avoid clicking suspicious ads or verification prompts. The browser may
+      report blocked navigation in its console; this page cannot inspect the
+      provider's internal controls or scripts.
+    </p>
+  </main>
+  <script src="/sandbox-test.js"></script>
+</body>
+</html>

@@ -11,6 +11,21 @@ const qualitySelect = document.getElementById("qualitySelect");
 const subtitleSelect = document.getElementById("subtitleSelect");
 const audioSelect = document.getElementById("audioSelect");
 const speedSelect = document.getElementById("speedSelect");
+const qualityNotice = document.getElementById("qualityNotice");
+const parentMessageTypes = new Set([
+  "vidrift:progress",
+  "vidrift:paused",
+  "vidrift:unpaused",
+  "vidrift:episode",
+  "vidrift:ended",
+  "vidrift:exit",
+  "vidrift:fullscreen"
+]);
+const parentOrigin = (() => {
+  if (window.parent === window || !document.referrer) return null;
+  const origin = new URL(document.referrer).origin;
+  return origin === "null" ? null : origin;
+})();
 
 const allowed = [
   "brandLogo", "poster", "watermark", "exit", "download", "uiScale",
@@ -24,7 +39,7 @@ for (const key of allowed) {
 sourceParams.set("brandColor", "ffffff");
 sourceParams.set("sub", params.get("sub") || "en");
 sourceParams.set("font", params.get("font") || "Manrope");
-sourceParams.set("hide", "settings,subtitles,server");
+sourceParams.set("hide", "settings,server");
 sourceParams.set("fs", "parent");
 
 let route = "movie/27205";
@@ -46,6 +61,7 @@ let controlsVisible = true;
 let menuOpen = false;
 let playerState = null;
 let wasPlaying = false;
+let defaultQualityApplied = false;
 tools.classList.add("visible");
 
 function send(message) {
@@ -76,9 +92,29 @@ function populate(select, options, current, fallback) {
   if (!select.value && entries.length) select.selectedIndex = 0;
 }
 
+function find4kQuality(qualities) {
+  return qualities.find((option) =>
+    /\b4k\b|\b2160p?\b|\buhd\b/i.test(`${option.label ?? ""} ${option.value ?? ""}`)
+  );
+}
+
 function updateSettings(state) {
   playerState = state;
   populate(qualitySelect, state.qualities, state.quality, [{ value:"auto", label:"Auto" }]);
+  if (!defaultQualityApplied && Array.isArray(state.qualities) && state.qualities.length) {
+    const quality = find4kQuality(state.qualities);
+    if (quality) {
+      defaultQualityApplied = true;
+      qualitySelect.value = String(quality.value);
+      qualityNotice.hidden = true;
+      if (String(state.quality) !== String(quality.value)) {
+        setOption("quality", quality.value);
+      }
+    } else {
+      qualityNotice.textContent = "4K is unavailable for this title; keeping the provider's default quality.";
+      qualityNotice.hidden = false;
+    }
+  }
   populate(subtitleSelect, state.subtitles, state.subtitle, [
     { value:"off", label:"Off" }, { value:"en", label:"English" }
   ]);
@@ -151,7 +187,9 @@ window.addEventListener("message", (event) => {
       document.exitFullscreen?.().then(() => send({ type:"vidrift:fullscreen-state", on:false })).catch(() => {});
     }
   }
-  window.parent.postMessage(message, "*");
+  if (parentOrigin && parentMessageTypes.has(message?.type)) {
+    window.parent.postMessage(message, parentOrigin);
+  }
 });
 
 shell.addEventListener("mousemove", () => {
@@ -170,6 +208,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 host.addEventListener("load", () => {
+  defaultQualityApplied = false;
   send({ type:"vidrift:get-state" });
   const savedTime = Number(localStorage.getItem(progressKey)) || 0;
   if (savedTime > 0) send({ type:"vidrift:resume", currentTime:savedTime });
