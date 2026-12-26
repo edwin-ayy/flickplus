@@ -25,11 +25,13 @@ Use this prompt in Base44:
 > source. Keep the existing site's layout, navigation, and other sources.
 > For movies, pass the selected title's real TMDB numeric ID and its title.
 > For TV, pass the TMDB show ID, `mediaType="tv"`, and the selected season and
-> episode. Never hardcode Inception or reuse another title's ID/artwork. Render
-> the component responsively in the existing player area. The component uses
-> the documented VidRift iframe, English subtitles, a fixed white accent, and
-> hides the dedicated Server button. Keep the provider's own player controls for
-> settings, fullscreen, and auto-hide; do not add a second settings overlay.
+> episode. Never hardcode Inception or reuse another title's ID/artwork. Use
+> the title only as the accessible iframe label; the TMDB ID selects content.
+> Render the component responsively in the existing player area. It uses the
+> documented VidRift iframe, English subtitles, fixed white accent, and a
+> liquid-glass Settings menu without Source or Server choices. Keep native
+> playback controls for play, seek, volume, and fullscreen; don't add another
+> settings overlay.
 > Start playback automatically when the iframe loads. Use the signed-in user's
 > existing watch-history storage: load the saved `currentTime` for this exact
 > movie or episode and pass it as `resumeTime`; pass the user's ID as
@@ -40,13 +42,13 @@ Use this prompt in Base44:
 
 The provider documentation states that public embeds include one ad. This
 integration does not remove or bypass provider advertisements.
-VidRift documents `hide=server` for the dedicated server button but does not
-document hiding the Source row inside its Settings menu; that cross-origin
-provider panel cannot be selectively restyled or modified by this component.
+The native provider Settings, Subtitles, and Server controls are hidden; the
+custom menu provides quality, subtitle, audio, and speed controls without
+exposing Source or Server selection.
 The provider's loading status cannot be removed inside the cross-origin iframe.
-The component covers its bottom status strip with a custom "Starting video"
+The component covers its bottom status strip with a custom "Getting ready"
 indicator until playback begins, and sends the documented `vidrift:play`
-message on iframe load to request playback as early as possible.
-It also stores progress locally as a device fallback, accepts a Base44
-`resumeTime`, and reports progress/end through callbacks so Base44 can persist
-watch history across devices.
+message on iframe load to request playback as early as possible. It also stores
+progress locally as a device fallback, accepts Base44's `resumeTime`, and
+reports progress/end through callbacks so Base44 can persist watch history
+across devices.
