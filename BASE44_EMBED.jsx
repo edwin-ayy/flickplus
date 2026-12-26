@@ -11,6 +11,10 @@ export default function StreamingPlayer({
   episode = 1,
   title,
   autoplay = true,
+  resumeTime,
+  viewerId = "device",
+  onProgress,
+  onEnded,
 }) {
   const validId = /^\d+$/.test(String(tmdbId || ""));
 
@@ -28,9 +32,24 @@ export default function StreamingPlayer({
     mobileSheets: "fullscreen",
   });
   const src = `https://embed.vidrift.net/embed/${route}?${params.toString()}`;
+  const progressKey = [
+    "streaming-player-progress-v1",
+    viewerId,
+    mediaType,
+    tmdbId,
+    mediaType === "tv" || mediaType === "anime" ? season : "",
+    mediaType === "tv" || mediaType === "anime" ? episode : "",
+  ].join(":");
   const playerRef = useRef(null);
+  const progressHandler = useRef(onProgress);
+  const endedHandler = useRef(onEnded);
   const [loading, setLoading] = useState(true);
   const [fillsScreen, setFillsScreen] = useState(false);
+
+  useEffect(() => {
+    progressHandler.current = onProgress;
+    endedHandler.current = onEnded;
+  }, [onProgress, onEnded]);
 
   useEffect(() => {
     const onMessage = (event) => {
@@ -40,6 +59,30 @@ export default function StreamingPlayer({
       if (["vidrift:unpaused", "vidrift:progress", "vidrift:wont-play", "vidrift:ended"].includes(event.data?.type) ||
           (event.data?.type === "vidrift:state" && event.data.paused === false)) {
         setLoading(false);
+      }
+
+      const message = event.data;
+      if (["vidrift:progress", "vidrift:paused"].includes(message?.type) &&
+          Number.isFinite(Number(message.currentTime))) {
+        const currentTime = Math.max(0, Number(message.currentTime));
+        window.localStorage.setItem(progressKey, String(currentTime));
+        progressHandler.current?.({
+          mediaType,
+          tmdbId: String(tmdbId),
+          season: mediaType === "tv" || mediaType === "anime" ? season : null,
+          episode: mediaType === "tv" || mediaType === "anime" ? episode : null,
+          currentTime,
+          duration: Number(message.duration) || null,
+        });
+      }
+      if (message?.type === "vidrift:ended") {
+        window.localStorage.removeItem(progressKey);
+        endedHandler.current?.({
+          mediaType,
+          tmdbId: String(tmdbId),
+          season: mediaType === "tv" || mediaType === "anime" ? season : null,
+          episode: mediaType === "tv" || mediaType === "anime" ? episode : null,
+        });
       }
 
       if (event.data?.type === "vidrift:fullscreen") {
@@ -69,7 +112,7 @@ export default function StreamingPlayer({
       window.removeEventListener("message", onMessage);
       document.removeEventListener("fullscreenchange", onFullscreenChange);
     };
-  }, []);
+  }, [episode, mediaType, progressKey, season, tmdbId]);
 
   if (!validId) {
     return <div role="alert">A valid TMDB id is required.</div>;
@@ -80,6 +123,17 @@ export default function StreamingPlayer({
       { type: "vidrift:get-state" },
       "https://embed.vidrift.net",
     );
+    const savedTime = Number(window.localStorage.getItem(progressKey)) || 0;
+    const hasExternalResume = resumeTime !== undefined &&
+      resumeTime !== null &&
+      Number.isFinite(Number(resumeTime));
+    const startAt = hasExternalResume ? Math.max(0, Number(resumeTime)) : savedTime;
+    if (startAt > 0) {
+      event.currentTarget.contentWindow?.postMessage(
+        { type: "vidrift:resume", currentTime: startAt },
+        "https://embed.vidrift.net",
+      );
+    }
     if (autoplay) {
       event.currentTarget.contentWindow?.postMessage(
         { type: "vidrift:play" },
