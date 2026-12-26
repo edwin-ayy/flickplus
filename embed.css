@@ -2,4 +2,13 @@
 
 * { box-sizing:border-box; }
 html,body { width:100%; height:100%; margin:0; overflow:hidden; background:#050506; color:#fff; font:600 14px/1.4 "Manrope",Arial,sans-serif; }
+.player-shell { position:relative; width:100%; height:100%; overflow:hidden; background:#050506; }
 #host { display:block; width:100%; height:100%; border:0; background:#050506; }
+.loading-cover { position:absolute; z-index:5; left:0; right:0; bottom:0; height:42px; display:flex; align-items:center; padding:0 16px; background:rgba(7,8,10,.96); color:rgba(255,255,255,.76); pointer-events:none; transition:opacity .25s ease,visibility .25s ease; }
+.loading-cover.hidden { opacity:0; visibility:hidden; }
+.loading-label { font:600 11px/1 "Manrope",Arial,sans-serif; letter-spacing:.02em; }
+.loading-track { position:absolute; left:0; right:0; bottom:0; height:2px; overflow:hidden; background:rgba(255,255,255,.13); }
+.loading-track span { display:block; width:30%; height:100%; background:#fff; animation:loading-sweep 1.25s ease-in-out infinite; }
+@keyframes loading-sweep { from { transform:translateX(-110%); } to { transform:translateX(440%); } }
+.player-shell.fills { position:fixed; inset:0; z-index:9999; width:100vw; height:100dvh; }
+@media (prefers-reduced-motion:reduce) { .loading-track span { animation:none; width:100%; } }

@@ -38,6 +38,7 @@ integration does not remove or bypass provider advertisements.
 VidRift documents `hide=server` for the dedicated server button but does not
 document hiding the Source row inside its Settings menu; that cross-origin
 provider panel cannot be selectively restyled or modified by this component.
-The provider's own server-search/loading status is also inside that iframe and
-has no documented parameter to remove; the component sends the documented
-`vidrift:play` message on iframe load to request playback as early as possible.
+The provider's loading status cannot be removed inside the cross-origin iframe.
+The component covers its bottom status strip with a custom "Starting video"
+indicator until playback begins, and sends the documented `vidrift:play`
+message on iframe load to request playback as early as possible.

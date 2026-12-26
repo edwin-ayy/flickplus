@@ -7,7 +7,13 @@
   <link rel="stylesheet" href="/embed.css">
 </head>
 <body>
-  <iframe id="host" title="Video player" allowfullscreen allow="autoplay; fullscreen; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <main class="player-shell" id="playerShell">
+    <iframe id="host" title="Video player" allowfullscreen allow="autoplay; fullscreen; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <div class="loading-cover" id="loadingCover" aria-live="polite">
+      <span class="loading-label">Starting video</span>
+      <span class="loading-track"><span></span></span>
+    </div>
+  </main>
   <script src="/embed.js"></script>
 </body>
 </html>
