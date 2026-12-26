@@ -30,6 +30,7 @@ Use this prompt in Base44:
 > the documented VidRift iframe, English subtitles, a fixed white accent, and
 > hides the dedicated Server button. Keep the provider's own player controls for
 > settings, fullscreen, and auto-hide; do not add a second settings overlay.
+> Start playback automatically when the iframe loads.
 > Preserve existing behavior for the other streaming sources.
 
 The provider documentation states that public embeds include one ad. This
@@ -37,3 +38,6 @@ integration does not remove or bypass provider advertisements.
 VidRift documents `hide=server` for the dedicated server button but does not
 document hiding the Source row inside its Settings menu; that cross-origin
 provider panel cannot be selectively restyled or modified by this component.
+The provider's own server-search/loading status is also inside that iframe and
+has no documented parameter to remove; the component sends the documented
+`vidrift:play` message on iframe load to request playback as early as possible.

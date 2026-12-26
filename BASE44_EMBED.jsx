@@ -10,6 +10,7 @@ export default function StreamingPlayer({
   season = 1,
   episode = 1,
   title,
+  autoplay = true,
 }) {
   if (!/^\d+$/.test(String(tmdbId || ""))) {
     return <div role="alert">A valid TMDB id is required.</div>;
@@ -27,6 +28,14 @@ export default function StreamingPlayer({
     hide: "server",
   });
   const src = `https://embed.vidrift.net/embed/${route}?${params.toString()}`;
+  const onPlayerLoad = (event) => {
+    if (autoplay) {
+      event.currentTarget.contentWindow?.postMessage(
+        { type: "vidrift:play" },
+        "https://embed.vidrift.net",
+      );
+    }
+  };
 
   return (
     <div className="streaming-player">
@@ -37,6 +46,7 @@ export default function StreamingPlayer({
         allow="autoplay; fullscreen; encrypted-media"
         allowFullScreen
         referrerPolicy="strict-origin-when-cross-origin"
+        onLoad={onPlayerLoad}
       />
       <style>{`
         .streaming-player { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 220px; overflow: hidden; background: #050506; }

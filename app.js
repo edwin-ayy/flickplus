@@ -162,7 +162,14 @@ $("copyEmbedHero").addEventListener("click", () => copyText(getCode()));
 $("heroPlay").addEventListener("click", () => loadPreview());
 $("urlPlay").addEventListener("click", () => loadPreview());
 $("titleId").addEventListener("keydown", (event) => { if (event.key === "Enter") loadPreview(); });
-$("titleId").addEventListener("input", updateCode);
+let previewTimer;
+$("titleId").addEventListener("input", () => {
+  updateCode();
+  clearTimeout(previewTimer);
+  if (/^\d+$/.test($("titleId").value)) {
+    previewTimer = setTimeout(loadPreview, 350);
+  }
+});
 
 document.querySelectorAll(".swatch").forEach((swatch) => {
   swatch.addEventListener("click", () => {
