@@ -28,9 +28,12 @@ Use this prompt in Base44:
 > episode. Never hardcode Inception or reuse another title's ID/artwork. Render
 > the component responsively in the existing player area. The component uses
 > the documented VidRift iframe, English subtitles, a fixed white accent, and
-> hides server/source controls. Keep the provider's own player controls for
+> hides the dedicated Server button. Keep the provider's own player controls for
 > settings, fullscreen, and auto-hide; do not add a second settings overlay.
 > Preserve existing behavior for the other streaming sources.
 
 The provider documentation states that public embeds include one ad. This
 integration does not remove or bypass provider advertisements.
+VidRift documents `hide=server` for the dedicated server button but does not
+document hiding the Source row inside its Settings menu; that cross-origin
+provider panel cannot be selectively restyled or modified by this component.

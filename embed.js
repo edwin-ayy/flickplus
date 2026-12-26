@@ -15,7 +15,7 @@ for (const key of allowed) {
 sourceParams.set("brandColor", "ffffff");
 sourceParams.set("sub", params.get("sub") || "en");
 sourceParams.set("font", params.get("font") || "Manrope");
-sourceParams.set("hide", "server,source");
+sourceParams.set("hide", "server");
 
 let route = "movie/27205";
 if (path[1] === "movie" && path[2]) {

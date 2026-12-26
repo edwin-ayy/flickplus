@@ -17,12 +17,14 @@ export default function StreamingPlayer({
 
   const route = mediaType === "tv"
     ? `tv/${tmdbId}/${season}/${episode}`
-    : `movie/${tmdbId}`;
+    : mediaType === "anime"
+      ? `anilist/${tmdbId}/${episode}`
+      : `movie/${tmdbId}`;
   const params = new URLSearchParams({
     brandColor: "ffffff",
     sub: "en",
     font: "Manrope",
-    hide: "server,source",
+    hide: "server",
   });
   const src = `https://embed.vidrift.net/embed/${route}?${params.toString()}`;
 
