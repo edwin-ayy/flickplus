@@ -1,0 +1,36 @@
+# CinemaFlow player integration
+
+This repository contains a small local preview app and a React component for
+adding a documented VidRift player source to an existing React/Base44 project.
+It does not host video files or provide a media-source API. Playback is handled
+by the public VidRift iframe.
+
+## Local preview
+
+Run `python server.py`, then open `http://localhost:8080`. Movie, TV, and anime
+preview routes use `/embed/movie/{tmdb_id}`,
+`/embed/tv/{tmdb_id}/{season}/{episode}`, and
+`/embed/anilist/{anilist_id}/{episode}`.
+
+## Base44 integration
+
+Copy `BASE44_EMBED.jsx` into the Base44 project's source and import it into the
+existing movie/episode detail page. No CinemaFlow domain is needed: the
+component uses the documented VidRift HTTPS embed endpoint directly.
+
+Use this prompt in Base44:
+
+> Integrate the `StreamingPlayer` React component from `BASE44_EMBED.jsx` into
+> the existing movie and TV episode detail pages as a selectable streaming
+> source. Keep the existing site's layout, navigation, and other sources.
+> For movies, pass the selected title's real TMDB numeric ID and its title.
+> For TV, pass the TMDB show ID, `mediaType="tv"`, and the selected season and
+> episode. Never hardcode Inception or reuse another title's ID/artwork. Render
+> the component responsively in the existing player area. The component uses
+> the documented VidRift iframe, English subtitles, a fixed white accent, and
+> hides server/source controls. Keep the provider's own player controls for
+> settings, fullscreen, and auto-hide; do not add a second settings overlay.
+> Preserve existing behavior for the other streaming sources.
+
+The provider documentation states that public embeds include one ad. This
+integration does not remove or bypass provider advertisements.

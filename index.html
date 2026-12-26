@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CinemaFlow - Universal video embeds</title>
+  <meta name="description" content="Responsive movie, TV and anime embed player with public media sources.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient" id="ambient" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="CinemaFlow home">Cinema<span>Flow</span></a>
+    <nav class="nav-pill" aria-label="Primary">
+      <a class="active" href="/">Player</a>
+      <a href="/docs">Docs</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="studio" id="play">
+      <div class="preview">
+        <div class="stage" id="stage">
+          <div class="placeholder" id="placeholder">
+            <div class="placeholder-shade"></div>
+            <h1>Movies, TV and anime in one iframe.</h1>
+            <p class="lede"><strong>Free. No API key, no signup.</strong> One URL plays any title by its TMDB or AniList id.</p>
+            <div class="hero-actions">
+              <button class="button button-light" id="heroPlay" type="button"><span class="play-icon"></span>Play</button>
+              <button class="button button-soft" id="copyEmbedHero" type="button">Copy embed code</button>
+              <a class="button button-soft desktop-only" href="/docs">Read the docs</a>
+            </div>
+            <p class="now"><strong id="nowTitle">Inception</strong><span id="nowMeta">Movie · 2010</span></p>
+          </div>
+          <iframe id="frame" title="CinemaFlow player preview" allowfullscreen allow="autoplay; fullscreen; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <div class="title-strip" id="titleStrip" aria-label="Titles to try"></div>
+        <p class="stage-note">This is the live player. Pick a title or change an option and it reloads.</p>
+      </div>
+
+      <aside class="control-panel" id="controlPanel">
+        <div class="panel-tabs" role="tablist">
+          <button class="tab active" data-tab="code" type="button">Embed code</button>
+          <button class="tab" data-tab="custom" type="button">Customise</button>
+        </div>
+
+        <div class="pane active" id="pane-code">
+          <section class="group">
+            <div class="group-head">
+              <h2>Title</h2>
+              <div class="segmented" id="kindTabs">
+                <button class="active" data-kind="movie" type="button">Movie</button>
+                <button data-kind="tv" type="button">TV</button>
+                <button data-kind="anime" type="button">Anime</button>
+              </div>
+            </div>
+            <div class="composer">
+              <div class="url-box"><span>/embed/</span><b id="urlKind">movie</b><span>/</span><input id="titleId" value="27205" inputmode="numeric" aria-label="TMDB id"></div>
+              <button class="button button-light button-small" id="urlPlay" type="button">Play</button>
+            </div>
+            <p class="hint">Enter a TMDB id and press Enter, or choose a title below the player.</p>
+          </section>
+
+          <section class="snippet">
+            <div class="snippet-head">
+              <div class="snippet-tabs" id="outputTabs">
+                <button class="active" data-output="iframe" type="button">iframe</button>
+                <button data-output="url" type="button">URL</button>
+                <button data-output="react" type="button">React</button>
+              </div>
+              <button class="button button-dark-small" id="copyCode" type="button">Copy</button>
+            </div>
+            <pre id="codeOutput"></pre>
+          </section>
+        </div>
+
+        <div class="pane" id="pane-custom">
+          <section class="group">
+            <div class="group-head"><h2>Branding</h2><button class="reset" id="resetOptions" type="button">Reset all</button></div>
+            <label class="option-row"><span><strong>Accent</strong><code>brandColor</code></span>
+              <div class="swatches" id="colorSwatches">
+                <button class="swatch active" type="button" data-color="ffffff" style="--sw:#ffffff" aria-label="White accent" disabled></button>
+                <input id="customColor" type="color" value="#ffffff" aria-label="Fixed white accent" disabled>
+              </div>
+            </label>
+            <label class="option-row"><span><strong>Scale</strong><code>uiScale</code></span>
+              <select id="uiScale"><option value="">Default</option><option value="0.85">Compact</option><option value="1.5">Large</option></select>
+            </label>
+            <label class="option-row"><span><strong>Start muted</strong><code>muted</code></span><input class="switch" id="muted" type="checkbox"></label>
+            <label class="option-row"><span><strong>Do not autoplay</strong><code>autoplay</code></span><input class="switch" id="noAutoplay" type="checkbox"></label>
+            <label class="option-row"><span><strong>Exit button</strong><code>exit</code></span><input class="switch" id="exitOption" type="checkbox"></label>
+            <label class="option-row"><span><strong>Primary language</strong><code>sub=en</code></span><span class="fixed-value">English</span></label>
+            <label class="option-row"><span><strong>Server and source controls</strong><code>hide=server,source</code></span><span class="fixed-value">Hidden where supported</span></label>
+            <label class="option-row"><span><strong>Interface font</strong><code>font=Manrope</code></span><span class="fixed-value">Manrope</span></label>
+          </section>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="/">Cinema<span>Flow</span></a>
+    <nav class="footer-links"><a href="/docs">Documentation</a><a href="#play">Embed builder</a></nav>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
