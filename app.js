@@ -29,7 +29,7 @@ function buildUrl() {
   params.set("brandColor", "ffffff");
   params.set("sub", "en");
   params.set("font", "Manrope");
-  params.set("hide", "server");
+  params.set("hide", "settings,subtitles,server");
   if (options.uiScale) params.set("uiScale", options.uiScale);
   if (options.muted) params.set("muted", "1");
   if (options.noAutoplay) params.set("autoplay", "0");
